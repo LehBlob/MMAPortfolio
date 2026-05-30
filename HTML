@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Multimedia Portfolio</title>
+
+   <style>
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media screen and (max-width: 1024px){
+
+    section{
+        padding:80px 8%;
+    }
+
+    .hero h1{
+        font-size:3.2rem;
+    }
+
+    .gallery-grid{
+        height:auto;
+        flex-direction:column;
+    }
+
+    .gallery-card{
+        height:140px;
+    }
+
+    .gallery-card:hover{
+        height:420px;
+    }
+}
+
+/* TABLET */
+
+@media screen and (max-width: 768px){
+
+    nav{
+        padding:18px 6%;
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav ul{
+        gap:18px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding-top:120px;
+    }
+
+    .hero h1{
+        font-size:2.7rem;
+        line-height:1.1;
+    }
+
+    .hero p{
+        font-size:0.95rem;
+    }
+
+    .section-title{
+        font-size:2.2rem;
+    }
+
+    .best-works-grid,
+    .categories,
+    .contact-container,
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .about-image{
+        height:380px;
+    }
+
+    .gallery-card{
+        height:120px;
+    }
+
+    .gallery-card:hover{
+        height:350px;
+    }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 480px){
+
+    body{
+        overflow-x:hidden;
+    }
+
+    section{
+        padding:70px 5%;
+    }
+
+    nav{
+        padding:15px 5%;
+    }
+
+    .logo img{
+        width:55px;
+        height:55px;
+    }
+
+    nav ul{
+        gap:14px;
+    }
+
+    nav ul li a{
+        font-size:0.9rem;
+    }
+
+    .hero h1{
+        font-size:2.1rem;
+    }
+
+    .hero p{
+        font-size:0.9rem;
+    }
+
+    .hero-btn{
+        padding:13px 28px;
+        font-size:0.9rem;
+    }
+
+    .section-title{
+        font-size:1.8rem;
+    }
+
+    .work-card,
+    .category-card,
+    .contact-info,
+    .contact-form{
+        border-radius:20px;
+    }
+
+    .gallery-card{
+        height:100px;
+        border-radius:20px;
+    }
+
+    .gallery-card:hover{
+        height:300px;
+    }
+
+    .gallery-overlay{
+        padding:20px;
+    }
+
+    .gallery-overlay h3{
+        font-size:1.2rem;
+    }
+
+    .gallery-overlay p{
+        font-size:0.9rem;
+    }
+
+    .about-image{
+        height:300px;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+        font-size:0.9rem;
+    }
+
+    footer{
+        font-size:0.85rem;
+    }
+}
+
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            background:#eaf1f4;
+            color:#092b34;
+            overflow-x:hidden;
+        }
+
+        section{
+            padding:100px 10%;
+        }
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1,h2,h3,h4{
+    font-family:'Montserrat', sans-serif;
+    color:#fd8b3d;
+    font-weight:700;
+    letter-spacing:-1px;
+}
+
+p,
+a,
+li,
+input,
+textarea,
+button{
+    font-family:'Poppins', sans-serif;
+    color:#092b34;
+}
+
+.logo{
+    font-family:'Glacial', sans-serif;
+    font-size:1.7rem;
+    color:#fd8b3d;
+    letter-spacing:2px;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title{
+    font-size:2.8rem;
+    margin-bottom:50px;
+    position:relative;
+    display:inline-block;
+}
+
+.section-title::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-10px;
+    width:60%;
+    height:4px;
+    background:#fd8b3d;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.logo{ 
+display:flex; align-items:center; justify-content:center; 
+} 
+
+.logo img{ 
+width:70px; /* adjust size here */ height:70px; object-fit:contain; transition:0.35s ease; 
+} 
+
+.logo img:hover{
+ transform:scale(1.08) rotate(-10deg); 
+}
+
+nav{
+    width:100%;
+    padding:20px 6%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(234,241,244,0.75);
+    backdrop-filter:blur(12px);
+
+    border-bottom:2px solid rgba(9,43,52,0.08);
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#092b34;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#fd8b3d;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    background:#eaf1f4;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SOFT GLOW BACKGROUND */
+
+.hero::before{
+    content:'';
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    background:linear-gradient(
+        rgba(253,139,61,0.18),
+        transparent 80%
+    );
+
+    top:-150px;
+    right:-150px;
+
+    animation:floatGlow 8s ease-in-out infinite;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    animation:fadeUp 1s ease;
+}
+
+.hero h1{
+    font-size:7rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    margin-bottom:35px;
+    color:#092b34;
+}
+
+.hero-btn{
+    display:inline-block;
+
+    padding:15px 25px;
+
+    text-decoration:none;
+
+    background:#fd8b3d;
+    color:white;
+
+    font-weight:600;
+
+    transition:0.35s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(253,139,61,0.25);
+}
+
+/* =========================
+   WORK CARDS
+========================= */
+
+.best-works-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.work-card{
+    background:white;
+
+    overflow:hidden;
+
+    transition:0.4s;
+
+    border:1px solid rgba(9,43,52,0.08);
+
+    cursor:pointer;
+}
+
+.work-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(9,43,52,0.08);
+}
+
+```css id="gjt9az"
+/* =========================
+   WORK IMAGE CONTAINER
+========================= */
+
+.work-image{
+    width:100%;
+    height:240px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    background:#d7e6ec;
+}
+
+
+.work-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:center;
+
+    display:block;
+
+    transition:0.5s ease;
+}
+
+/* HOVER ZOOM */
+
+.work-card:hover .work-image img{
+    transform:scale(1.05);
+}
+
+/* SHIMMER PLACEHOLDER */
+
+.work-image::before{
+    content:'';
+
+    position:absolute;
+    top:0;
+    left:-100%;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.45),
+        transparent
+    );
+
+    animation:shimmer 2.5s infinite;
+}
+
+.work-content{
+    padding:25px;
+}
+
+.work-content h3{
+    margin-bottom:10px;
+}
+
+.work-date{
+    color:#5d737b;
+    font-size:0.9rem;
+    margin-bottom:10px;
+}
+
+
+/* =========================
+   EXPANDING FEATURED GALLERY
+   Hover = Focus Showcase
+========================= */
+
+.gallery-grid{
+    display:flex;
+    gap:20px;
+
+    width:100%;
+    height:500px;
+
+    margin-top:40px;
+}
+
+/* CARD */
+
+.gallery-card{
+    position:relative;
+
+    flex:1;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:0.6s ease;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(9,43,52,0.06);
+}
+
+/* EXPAND ON HOVER */
+
+.gallery-card:hover{
+    flex:5;
+}
+
+/* IMAGE */
+
+.gallery-card img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:0.6s ease;
+}
+
+/* DARK OVERLAY */
+
+.gallery-overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        to top,
+        rgba(9,43,52,0.92),
+        rgba(9,43,52,0.15)
+    );
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    padding:35px;
+
+    opacity:0;
+
+    transition:0.5s ease;
+}
+
+/* SHOW TEXT WHEN ACTIVE */
+
+.gallery-card:hover .gallery-overlay{
+    opacity:1;
+}
+
+/* TEXT */
+
+.gallery-overlay h3{
+    color:#fd8b3d;
+
+    font-size:1.8rem;
+
+    margin-bottom:10px;
+
+    transform:translateY(30px);
+
+    transition:0.5s ease;
+}
+
+.gallery-overlay p{
+    color:#eaf1f4;
+
+    transform:translateY(30px);
+
+    transition:0.4s ease;
+}
+
+.gallery-card:hover .gallery-overlay h3,
+.gallery-card:hover .gallery-overlay p{
+    transform:translateY(0);
+}
+
+/* SLIGHT IMAGE ZOOM */
+
+.gallery-card:hover img{
+    transform:scale(1.05);
+}
+
+/* DIM OTHER CARDS */
+
+.gallery-grid:hover .gallery-card:not(:hover){
+    filter:brightness(0.65);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .gallery-grid{
+        flex-direction:column;
+        height:auto;
+    }
+
+    .gallery-card{
+        height:120px;
+    }
+
+    .gallery-card:hover{
+        height:400px;
+    }
+}
+
+
+/* =========================
+   CATEGORY CARDS
+========================= */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.category-card{
+    background:white;
+
+    padding:40px;
+
+    position:relative;
+    overflow:hidden;
+
+    transition:0.4s;
+
+    border:1px solid rgba(9,43,52,0.08);
+}
+
+.category-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(9,43,52,0.08);
+}
+
+.category-card::before{
+    content:'';
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    background: 
+	linear-gradient( 
+		135deg, 
+		rgba(253,139,61,0.08), 
+		transparent 
+	); 
+
+	transform:rotate(45deg); 
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+/* =========================
+   ANIMATED ABOUT IMAGE
+========================= */
+
+.about-image{
+    width:100%;
+    height:520px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    border:1px solid rgba(9,43,52,0.08);
+
+    background:linear-gradient(
+        135deg,
+        #d7e6ec,
+        #bdd3db,
+        #d7e6ec
+    );
+
+    background-size:300% 300%;
+
+    animation:animatedGradient 8s ease infinite;
+}
+
+/* GEOMETRIC OVERLAY */
+
+.about-image::before{
+    content:'';
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    top:-60px;
+    right:-60px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(253,139,61,0.18),
+        transparent
+    );
+
+    transform:rotate(45deg);
+
+    animation:floatShape 6s ease-in-out infinite;
+
+    z-index:1;
+}
+
+.about-image::after{
+    content:'';
+
+    position:absolute;
+
+    width:140px;
+    height:140px;
+
+    bottom:-40px;
+    left:-40px;
+
+    border:2px solid rgba(253,139,61,0.18);
+
+    transform:rotate(25deg);
+
+    animation:rotateShape 12s linear infinite;
+
+    z-index:1;
+}
+
+.about-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:center top;
+
+    display:block;
+
+    position:relative;
+    z-index:2;
+
+    transition:0.5s ease;
+}
+
+/* HOVER */
+
+.about-image:hover img{
+    transform:scale(1.03);
+}
+
+@keyframes animatedGradient{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+@keyframes floatShape{
+
+    0%{
+        transform:
+        rotate(45deg)
+        translateY(0px);
+    }
+
+    50%{
+        transform:
+        rotate(45deg)
+        translateY(-15px);
+    }
+
+    100%{
+        transform:
+        rotate(45deg)
+        translateY(0px);
+    }
+}
+
+@keyframes rotateShape{
+
+    100%{
+        transform:rotate(385deg);
+    }
+}
+
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info,
+.contact-form{
+    background:white;
+
+    padding:40px;
+
+    border:1px solid rgba(9,43,52,0.08);
+}
+
+.contact-form form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    padding:16px;
+
+    border:none;
+
+    background:#edf5f7;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+    border:1px solid #fd8b3d;
+    box-shadow:0 0 15px rgba(253,139,61,0.15);
+}
+
+.contact-form button{
+    padding:15px;
+
+    border:none;
+
+    background:#fd8b3d;
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+    transition:0.35s;
+}
+
+.contact-form button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(253,139,61,0.2);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:30px;
+    text-align:center;
+
+    background:#dfe9ed;
+
+    color:#092b34;
+}
+
+/* =========================
+   REVEAL ANIMATION
+========================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+
+@keyframes shimmer{
+
+    100%{
+        left:120%;
+    }
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes floatGlow{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .about,
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:80px 7%;
+    }
+
+    .hero h1{
+        font-size:2.2rem;
+    }
+
+    .section-title{
+        font-size:2rem;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            <img src="Logo/GC.logo.png">
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>PORTFOLIO</h1>
+
+            <p>
+                Multimedia Artist | Graphic Designer | Digital Artist
+            </p>
+
+            <a href="#works" class="hero-btn">
+                View Portfolio
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- BEST WORKS -->
+
+    <section id="works">
+
+        <h2 class="section-title reveal">
+            Best Works
+        </h2>
+
+        <div class="best-works-grid">
+
+            <!-- CARD -->
+
+            <div class="work-card reveal">
+
+                <div class="work-image">
+<img src="GIF/P-1.gif">
+</div>
+
+                <div class="work-content">
+
+                    <h3>Graphistal Creations Logo Study</h3>
+
+                    <div class="work-date">
+                        April 14, 2025
+                    </div>
+
+                    <p>
+                        I redesigned the logo as part of the rebranding from Virtual Assistant Services to Creative Branding. I transformed the old traditional illustrative mark into a modern geometric identity to better represent Graphistal Creations as a professional graphic design brand. In the new logo, I focused on clarity, symmetry, scalability, and stronger brand recognition. I also refined the typography, structure, and color palette to create a cleaner and more modern visual identity that better reflects creativity, precision, and professionalism in graphic design services.
+<br><br>
+In the new logo, I focused on clarity, symmetry, scalability, and stronger brand recognition. I also refined the typography, structure, and color palette to create a cleaner and more modern visual identity that better reflects creativity, precision, and professionalism in graphic design services.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="work-card reveal">
+
+                <div class="work-image">
+<img src="GIF/P-2.gif">
+</div>
+
+                <div class="work-content">
+
+                    <h3>Blender Primer Journal</h3>
+
+                    <div class="work-date">
+                        October 19, 2025
+                    </div>
+
+                    <p>
+                       This was the first time I fully immersed myself in using Photoshop to create a Blender Primer Journal. The project was assigned during our first 3D course and required us to document our learning journey with Blender. Through this journal, I summarized in detail the techniques, tools, and processes I learned while exploring and using the software. 
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="work-card reveal">
+
+                <div class="work-image">
+<img src="GIF/P-3.gif">
+</div>
+
+                <div class="work-content">
+
+                    <h3>Lirith Dezerille</h3>
+
+                    <div class="work-date">
+                        September 30, 2025 <br>
+Original Character
+                    </div>
+
+                    <p>
+                        This is an original character from one of my personal projects. The illustration was later used in a simple magazine cover edit to further showcase the character and present them in a more professional and visually engaging format. I also wanted to practice my layout design skills, so I experemented on this piece.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+<!-- FEATURED GALLERY SECTION -->
+
+<section id="featured-gallery">
+
+    <h2 class="section-title reveal">
+        Featured Works
+    </h2>
+
+    <p class="gallery-subtitle reveal">
+        A collection of my selected multimedia projects and creative outputs.
+    </p>
+
+    <div class="gallery-grid">
+
+<!-- IMAGE CARD 3 -->
+
+        <div class="gallery-card reveal">
+
+            <img src="Works/S3.gif">
+
+            <div class="gallery-overlay">
+
+                <h3>PNK Badge(Commission)</h3>
+
+                <p>July 1, 2025
+                    
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- IMAGE CARD 1 -->
+
+        <div class="gallery-card reveal">
+
+            <img src="Works/S1.gif">
+
+            <div class="gallery-overlay">
+
+                <h3>Cucoloris</h3>
+
+                <p>
+                    July 12, 2025
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- IMAGE CARD 6 -->
+
+        <div class="gallery-card reveal">
+
+            <img src="Works/S6.gif">
+
+            <div class="gallery-overlay">
+
+                <h3>Zayne(Love and Deepspace)</h3>
+
+                <p>
+                    August 30, 2025
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- IMAGE CARD 5 -->
+
+        <div class="gallery-card reveal">
+
+             <img src="Works/S5.gif">
+
+            <div class="gallery-overlay">
+
+                <h3>Luka(Alien Stage)</h3>
+
+                <p>
+			October 30, 2025
+                    
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- IMAGE CARD 4 -->
+
+        <div class="gallery-card reveal">
+
+           <img src="Works/S4.gif">
+
+            <div class="gallery-overlay">
+
+                <h3>Raelor(Commission)</h3>
+
+                <p>
+                    January 19, 2026<br> Character of Walt
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- IMAGE CARD 2 -->
+
+        <div class="gallery-card reveal">
+
+            <img src="Works/S2.png">
+
+            <div class="gallery-overlay">
+
+                <h3>Magazine Cover Edit</h3>
+
+                <p>May 18, 2026
+                    
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- CATEGORIES -->
+
+    <section id="categories">
+
+        <h2 class="section-title reveal">
+            Categories
+        </h2>
+
+        <div class="categories">
+
+            <div class="category-card reveal">
+
+              <h3>Graphic Design</h3>
+
+                <p>
+                    Posters, logos, branding, and layout conceptualization.
+                </p>
+
+            </div>
+
+            <div class="category-card reveal">
+
+  <h3>Digital Arts</h3>
+
+                <p>
+                   creating visually compelling illustrations and character designing</p>
+
+
+            </div>
+
+            <div class="category-card reveal">
+
+                 <h3>Layout</h3>
+
+                <p>
+                    Strategically arranging, organizing, and designing of elements within a given space and promt.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="about-image reveal">
+
+<img src="Pics/Me.png">
+
+</div>
+
+        <div class="about-content reveal">
+
+            <h2 class="section-title">
+                About Me
+            </h2>
+
+            <p>
+                Hello! I am a multimedia artist passionate about visual storytelling,
+                graphic design, digital arts, and layout.
+            </p>
+
+            <br>
+
+            <p>
+                This portfolio showcases my best multimedia outputs and creative projects.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="section-title reveal">
+            Contact Me
+        </h2>
+
+        <div class="contact-container">
+
+            <div class="contact-info reveal">
+
+                <h3>Contact Information</h3>
+
+                <br>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    aligicrystal@gmail.com
+                </p>
+
+                <br>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +63 981 077 0585
+                </p>
+
+                <br>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    #147 Camp 8, Bontoc Village, Pogi Street, Baguio City, Benguet
+                </p>
+
+            </div>
+
+            <div class="contact-form reveal">
+
+                <form>
+
+                    <input type="text"
+                    placeholder="Your Name"
+                    required>
+
+                    <input type="email"
+                    placeholder="Your Email"
+                    required>
+
+                    <textarea rows="6"
+                    placeholder="Your Message"></textarea>
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Graphistal Creations | Multimedia Portfolio
+        </p>
+
+    </footer>
+
+    <!-- REVEAL SCRIPT -->
+
+    <script>
+
+        window.addEventListener('scroll', reveal);
+
+        function reveal(){
+
+            let reveals = document.querySelectorAll('.reveal');
+
+            for(let i = 0; i < reveals.length; i++){
+
+                let windowHeight = window.innerHeight;
+
+                let revealTop = reveals[i]
+                .getBoundingClientRect().top;
+
+                let revealPoint = 100;
+
+                if(revealTop < windowHeight - revealPoint){
+
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+
